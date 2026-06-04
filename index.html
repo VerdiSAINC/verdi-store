@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdi | Eco-Friendly Products from the World to You</title>
+    <meta name="description" content="Verdi brings you sustainable, eco-friendly products for a better planet. Zero waste, plastic-free essentials delivered to your door.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/logo.png" alt="Verdi Logo">
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="produtos.html">Shop</a></li>
+                    <li><a href="sobre.html">About</a></li>
+                    <li><a href="contato.html">Contact</a></li>
+                </ul>
+                <div class="cart-icon" onclick="window.location.href='carrinho.html'">
+                    🛒 <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Good for You, <span>Good for the Planet</span></h1>
+            <p>Eco-friendly essentials that help you live sustainably. From the world to you — with love for Earth.</p>
+            <a href="produtos.html" class="btn btn-primary">Shop Now →</a>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <div class="container">
+        <h2 class="section-title">🌿 <span>Featured</span> Products</h2>
+        <div class="products-grid" id="featuredProducts">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <h3 class="feature-title">Plastic-Free</h3>
+                    <p>All our products are 100% plastic-free and biodegradable</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3 class="feature-title">Free Shipping</h3>
+                    <p>Free shipping on all orders across the USA</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🌱</div>
+                    <h3 class="feature-title">1% for the Planet</h3>
+                    <p>1% of every sale goes to environmental causes</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">♻️</div>
+                    <h3 class="feature-title">Zero Waste</h3>
+                    <p>Compostable packaging for every order</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <h3>Join the Verdi Community</h3>
+            <p>Get 10% off your first order + weekly eco-friendly tips</p>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Verdi</h4>
+                    <p>Eco-friendly products from the world to you. Sustainable living made simple.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="produtos.html">All Products</a>
+                    <a href="produtos.html?category=bathroom">Bathroom</a>
+                    <a href="produtos.html?category=kitchen">Kitchen</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="sobre.html">About Us</a>
+                    <a href="contato.html">Contact</a>
+                    <a href="#">Shipping Policy</a>
+                    <a href="#">Returns</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <a href="#">Instagram</a>
+                    <a href="#">TikTok</a>
+                    <a href="#">Pinterest</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Verdi. From the world to you. 🌿</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/produtos.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script>
+        // Load featured products on homepage
+        function loadFeaturedProducts() {
+            const featuredProducts = getFeaturedProducts();
+            const container = document.getElementById('featuredProducts');
+            
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            featuredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.images[0]}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description.substring(0, 80)}...</p>
+                        <div class="product-price">${product.price_formatted}</div>
+                        <button class="add-to-cart" data-id="${product.id}">Add to Cart</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Add event listeners to "Add to Cart" buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productId = button.getAttribute('data-id');
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Update cart count in header
+        function updateCartCountDisplay() {
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                const cart = getCart();
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountElement.textContent = totalItems;
+            }
+        }
+        
+        // Newsletter form
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            alert(`Thanks for subscribing! 10% off code: VERDI10 will be sent to ${email}`);
+            e.target.reset();
+        });
+        
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFeaturedProducts();
+            updateCartCountDisplay();
+        });
+    </script>
+</body>
+</html>
